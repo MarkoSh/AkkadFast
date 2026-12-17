@@ -1,6 +1,6 @@
 """Akkadian (Old Babylonian) in normalized transcription (šarrum, iparras, rabûm) ->
 syllabic spelling, cuneiform (OGSL), Russian reading with stress, and a string for the TTS voice."""
-import json, os, re
+import json, os, re, unicodedata
 SL = json.load(open(os.path.join(os.path.dirname(__file__), 'ogsl/ogsl-sl.json')))['signs']
 INDEX = {}
 for name, s in SL.items():
@@ -111,16 +111,42 @@ def cyr(text):
         return out
     return re.sub(r'[a-zāēīūâêîûšḫṣṭʾ]+', one, text, flags=re.I)
 
+# Arabic spelling for the voice: q, ṣ, ṭ, ḫ, š and vowel length are native; g and p use the Persian letters گ پ;
+# Arabic has no e, so e is written with kasra (the same as i)
+AR = {'b': 'ب', 'd': 'د', 'g': 'گ', 'ḫ': 'خ', 'k': 'ك', 'l': 'ل', 'm': 'م', 'n': 'ن', 'p': 'پ', 'q': 'ق', 'r': 'ر', 's': 'س', 'ṣ': 'ص',
+      'š': 'ش', 't': 'ت', 'ṭ': 'ط', 'w': 'و', 'y': 'ي', 'z': 'ز'}
+HARAKA = {'a': '\u064e', 'e': '\u0650', 'i': '\u0650', 'u': '\u064f'}
+LENGTH = {'a': 'ا', 'e': 'ي', 'i': 'ي', 'u': 'و'}
+SUKUN, SHADDA = '\u0652', '\u0651'
+
+def arabic_word(w):
+    out, i = '', 0
+    while i < len(w):
+        c = w[i]
+        if c in VOWELS:
+            v, long = c.translate(SHORT), c not in 'aeiu'
+            if i == 0 or w[i - 1] in VOWELS:                      # a vowel without a consonant sits on a hamza
+                if v == 'a' and long: out += 'آ'
+                else: out += ('إ' if v in 'ei' else 'أ') + HARAKA[v] + (LENGTH[v] if long else '')
+            else:
+                out += HARAKA[v] + (LENGTH[v] if long else '')
+            i += 1
+        else:
+            out += AR.get(c, '')
+            if i + 1 < len(w) and w[i + 1] == c: out += SHADDA; i += 1
+            if i + 1 >= len(w) or w[i + 1] not in VOWELS: out += SUKUN
+            i += 1
+    return out
+
 def tts(text):
-    """what the Turkish voice is given: ş = š, h = ḫ, long vowels doubled; q, ṣ, ṭ have no Turkish sound"""
-    t = text.lower().replace('ʾ', '').replace("'", '')
-    for a, b in (('š', 'ş'), ('ḫ', 'h'), ('q', 'k'), ('ṣ', 's'), ('ṭ', 't'), ('ā', 'aa'), ('ē', 'ee'), ('ī', 'ii'), ('ū', 'uu'),
-                 ('â', 'aa'), ('ê', 'ee'), ('î', 'ii'), ('û', 'uu'), ('-', ' ')):
-        t = t.replace(a, b)
-    return t
+    """what the Arabic voice is given"""
+    t = text.lower().replace('ʾ', '').replace("'", '').replace('-', ' ')
+    return ' '.join(filter(None, (arabic_word(w) for w in t.split())))
 
 if __name__ == '__main__':
     for w in ['šarrum', 'awīlum', 'iparras', 'rabûm', 'ṭupšarrum', 'qibīma', 'Šamaš u Marduk liballiṭūka']:
         print(w, spelled(w), cyr(w), tts(w))
     assert split('šarrum') == ['ša', 'ar', 'ru', 'um'] and split('ilū') == ['i', 'lu']
+    n = lambda x: unicodedata.normalize('NFC', x)
+    assert n(tts('šarrum')) == n('\u0634\u064e\u0631\u0651\u064f\u0645\u0652')
     assert cyr('iparras').startswith('ипа́р') and cyr('rabûm').count('\u0301') == 1

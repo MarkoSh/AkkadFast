@@ -1,10 +1,11 @@
-"""Generate audio/<m|f>/<fnv1a(key)>.mp3: each key is spoken as its reconstructed reading by a Turkish neural voice
-(Turkish spelling reads Sumerian transliteration almost letter by letter: pure a e i u, ş = š, h ≈ ḫ, stress near the end).
-Needs: pip install edge-tts.  Usage: node tools/texts.js > /tmp/t.json && python tools/gen_audio.py /tmp/t.json"""
+"""Generate audio/<m|f>/<fnv1a(key)>.mp3: each key is spoken by an Arabic neural voice from the Arabic spelling made by
+akk.tts() (Semitic sounds q, ṣ, ṭ, ḫ and long vowels are native to it; e sounds as i).
+Needs: pip install edge-tts.  Usage: node tools/texts.js > /tmp/t.json && python tools/gen_audio.py /tmp/t.json
+Existing files are skipped: delete audio/ after changing the voice or akk.tts()."""
 import asyncio, json, os, sys
 import edge_tts
 
-VOICES = {'m': 'tr-TR-AhmetNeural', 'f': 'tr-TR-EmelNeural'}
+VOICES = {'m': 'ar-SA-HamedNeural', 'f': 'ar-SA-ZariyahNeural'}
 RATE = '-20%'  # slow: learners and a reconstructed language
 ROOT = os.path.join(os.path.dirname(__file__), '..', 'audio')
 

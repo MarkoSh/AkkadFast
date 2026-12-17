@@ -66,9 +66,9 @@ SOUNDS = [
     ('ā ī ū', 'nārum', 'Долгота различает слова', 'Черта сверху — гласный тянется вдвое дольше, крышка (â) — ещё дольше: это след стяжения двух гласных.', 'река', 'Length matters', 'A macron means a long vowel; a circumflex (â), from contraction, is longer still.', 'river'),
     ('š', 'šamšum', 'š — «ш»', 'Как русское «ш».', 'солнце', 'š — “sh”', 'Like English sh.', 'sun'),
     ('ḫ', 'aḫum', 'ḫ — русское «х»', 'Глухой звук в горле, как арабское خ.', 'брат', 'ḫ — “ch” in loch', 'A rasp at the back of the mouth, like Arabic خ.', 'brother'),
-    ('q', 'qātum', 'q — глубокое «к»', '«К» из самой глубины горла, как арабское ق. Отличается от обычного k. Озвучка читает его как «к».', 'рука', 'q — a deep k', 'A k made far back, like Arabic ق. The audio voice reads it as k.', 'hand'),
-    ('ṣ', 'ṣalmum', 'ṣ — «эмфатическое» «ц/с»', 'Напряжённый звук; многие реконструируют «ц» со смыканием гортани. Озвучка читает «с».', 'изображение; чёрный', 'ṣ — emphatic s/ts', 'A tense sound, often reconstructed as an ejective ts. The audio reads s.', 'image; black'),
-    ('ṭ', 'ṭuppum', 'ṭ — «эмфатическое» «т»', 'Напряжённое «т», вероятно со смыканием гортани. Озвучка читает «т».', 'табличка', 'ṭ — emphatic t', 'A tense t, probably ejective. The audio reads t.', 'tablet'),
+    ('q', 'qātum', 'q — глубокое «к»', '«К» из самой глубины горла, как арабское ق. Отличается от обычного k.', 'рука', 'q — a deep k', 'A k made far back, like Arabic ق.', 'hand'),
+    ('ṣ', 'ṣalmum', 'ṣ — «эмфатическое» «ц/с»', 'Напряжённый звук; многие реконструируют «ц» со смыканием гортани.', 'изображение; чёрный', 'ṣ — emphatic s/ts', 'A tense sound, often reconstructed as an ejective ts.', 'image; black'),
+    ('ṭ', 'ṭuppum', 'ṭ — «эмфатическое» «т»', 'Напряжённое «т», вероятно со смыканием гортани.', 'табличка', 'ṭ — emphatic t', 'A tense t, probably ejective.', 'tablet'),
     ('ˈ', 'awīlum', 'Ударение', 'Правило принято у ассириологов (его восстановили, оно не записано): последний долгий слог, но не самый конец слова; в словах с â, ê на конце — на нём.', 'человек', 'Stress', 'The scholarly convention (reconstructed, never written): the last heavy syllable before the end; a final â or ê takes it.', 'man'),
 ]
 # 02 reading conventions: (mark, example, ru title, ru desc, en title, en desc)
