@@ -30,7 +30,9 @@ async def main(path):
                 try:
                     await edge_tts.Communicate(t, VOICES[g], rate=RATE).save(out); return
                 except Exception as e:
-                    if attempt == 2: print('FAIL', g, t, e)
+                    if attempt == 2:
+                        print('FAIL', g, t, e)
+                        if os.path.exists(out): os.remove(out)   # never leave an empty file behind
                     await asyncio.sleep(2)
     await asyncio.gather(*(one(*j) for j in jobs))
 

@@ -111,9 +111,9 @@ def cyr(text):
         return out
     return re.sub(r'[a-zāēīūâêîûšḫṣṭʾ]+', one, text, flags=re.I)
 
-# Arabic spelling for the voice: q, ṣ, ṭ, ḫ, š and vowel length are native; g and p use the Persian letters گ پ;
-# Arabic has no e, so e is written with kasra (the same as i)
-AR = {'b': 'ب', 'd': 'د', 'g': 'گ', 'ḫ': 'خ', 'k': 'ك', 'l': 'ل', 'm': 'م', 'n': 'ن', 'p': 'پ', 'q': 'ق', 'r': 'ر', 's': 'س', 'ṣ': 'ص',
+# Arabic spelling for the voice: q, ṣ, ṭ, ḫ, š and vowel length are native. Arabic has no e, p, g: e is written with kasra (as i),
+# p as ب, g as ك (the Iraqi spelling of Gilgamesh). Do not use Persian پ گ: the voices cannot say them and drop them silently
+AR = {'b': 'ب', 'd': 'د', 'g': 'ك', 'ḫ': 'خ', 'k': 'ك', 'l': 'ل', 'm': 'م', 'n': 'ن', 'p': 'ب', 'q': 'ق', 'r': 'ر', 's': 'س', 'ṣ': 'ص',
       'š': 'ش', 't': 'ت', 'ṭ': 'ط', 'w': 'و', 'y': 'ي', 'z': 'ز'}
 HARAKA = {'a': '\u064e', 'e': '\u0650', 'i': '\u0650', 'u': '\u064f'}
 LENGTH = {'a': 'ا', 'e': 'ي', 'i': 'ي', 'u': 'و'}
